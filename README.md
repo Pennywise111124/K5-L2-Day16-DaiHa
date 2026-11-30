@@ -122,7 +122,7 @@ Trong các dòng minh họa, cặp đối chứng gần trùng còn cặp đề 
 
 **Giả thuyết:** chọn ảnh theo độ đa dạng (farthest-first trên embedding) phủ nhiều nhóm cảnh và lớp biển hơn chọn ngẫu nhiên, và giữ được mẫu khó không kém.
 
-**Tài liệu tham khảo:** Wang & Zhao, *Uncertainty Meets Diversity*, CVPR 2025 (mục R03 trong slide Day 16): kết hợp độ không chắc chắn và độ đa dạng để chọn mẫu gán nhãn. **Nhóm chưa đọc toàn văn bài báo**; mô tả trên dựa vào phần tóm tắt trong slide. Nhóm lấy ý tưởng *đa dạng* và bỏ phần độ không chắc chắn, vì không có detector đã huấn luyện cho kho này.
+**Tài liệu kỹ thuật đã đọc:** Wang & Zhao, *Uncertainty Meets Diversity: A Comprehensive Active Learning Framework for Indoor 3D Object Detection*, CVPR 2025 ([arXiv:2503.16125](https://arxiv.org/abs/2503.16125); mục R03 trong slide Day 16). Bài nghiên cứu active learning cho phát hiện vật thể 3D trong nhà, chọn mẫu cần gán nhãn bằng hai tiêu chí: *độ không chắc chắn* (phát hiện sai hoặc bỏ sót vật thể) và *độ đa dạng* (đa dạng phân bố lớp và loại cảnh, dùng một ngân hàng nguyên mẫu theo lớp). Theo tóm tắt của tác giả, chỉ với 10% ngân sách gán nhãn, phương pháp đạt trên 85% hiệu năng khi gán nhãn đầy đủ trên SUN RGB-D và ScanNetV2. **Điều nhóm lấy từ bài:** ý tưởng chọn mẫu theo độ đa dạng. **Điều nhóm làm khác:** bài toán của nhóm là ảnh 2D biển báo giao thông và không có detector, nên bỏ tiêu chí không chắc chắn; độ đa dạng được đo trực tiếp trên embedding (farthest-first) và không dùng nhãn lớp khi chọn mẫu.
 
 **Lý do chọn phương pháp:** farthest-first đơn giản, tất định, chạy trên CPU và dễ chạy lại.
 
