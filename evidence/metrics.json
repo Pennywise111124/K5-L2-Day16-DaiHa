@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "k": 15,
+    "scene_groups": 10,
+    "hard_samples": "6/15",
+    "hard_rate": 0.4,
+    "near_dup_pairs": "0/10",
+    "classes_covered": 12
+  },
+  "proposed": {
+    "k": 15,
+    "scene_groups": 14,
+    "hard_samples": "6/15",
+    "hard_rate": 0.4,
+    "near_dup_pairs": "0/10",
+    "classes_covered": 17
+  }
+}

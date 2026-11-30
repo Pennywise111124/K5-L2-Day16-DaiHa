@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Đề C: chọn mẫu đa dạng (VR-TSD)</title>
+<style>
+  :root { --navy:#1e2761; --teal:#0e7c86; --coral:#e4572e; --amber:#f2a541; --ink:#1b2236; --muted:#5f6980; --soft:#eef3fa; --line:#d5dce8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",Calibri,Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.45; }
+  header { background:var(--navy); color:#fff; padding:28px 0 24px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  h1 { margin:0 0 6px; font-size:28px; font-family:Cambria,Georgia,serif; }
+  header p { margin:0; color:#cadcfc; }
+  .runbar { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:20px; }
+  button.run { background:var(--amber); color:var(--ink); border:0; border-radius:8px; padding:12px 26px; font-size:17px; font-weight:700; cursor:pointer; }
+  button.run:disabled { opacity:.6; cursor:wait; }
+  button.run:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  #status { font-size:15px; color:#fff; }
+  .kLabel { font-size:15px; color:#cadcfc; }
+  #kIn { width:80px; margin-left:6px; padding:9px 10px; border-radius:8px; border:0; font-size:15px; color:var(--ink); background:#fff; }
+  #kIn:disabled { opacity:.6; }
+  #pool { margin-left:6px; padding:9px 10px; border-radius:8px; border:0; font-size:15px; color:var(--ink); background:#fff; }
+  #pool:disabled { opacity:.6; }
+  .spin { display:inline-block; width:14px; height:14px; border:3px solid #ffffff55; border-top-color:#fff; border-radius:50%; animation:sp 1s linear infinite; vertical-align:-2px; margin-right:8px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  details.log { margin-top:14px; color:#cadcfc; }
+  details.log summary { cursor:pointer; }
+  pre#log { background:#11183a; color:#cadcfc; padding:12px; border-radius:8px; max-height:220px; overflow:auto; font-size:12px; white-space:pre-wrap; margin:8px 0 0; }
+  main { padding:28px 0 60px; }
+  section { margin-bottom:40px; }
+  h2 { font-family:Cambria,Georgia,serif; color:var(--navy); font-size:23px; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 16px; max-width:900px; }
+  .empty { background:var(--soft); border-radius:12px; padding:34px; text-align:center; color:var(--muted); font-size:17px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .card { background:var(--soft); border-radius:12px; padding:18px 20px; }
+  .card h3 { margin:0 0 4px; font-size:17px; color:var(--navy); }
+  .card .hint { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .duo { display:flex; gap:12px; }
+  .val { flex:1; background:#fff; border-radius:10px; padding:10px 12px; border:1px solid var(--line); }
+  .val .who { font-size:12px; color:var(--muted); }
+  .val .num { font-size:32px; font-weight:700; line-height:1.1; }
+  .val.prop { border-color:var(--teal); }
+  .val.prop .num { color:var(--teal); }
+  .val.base .num { color:var(--muted); }
+  .legend { display:flex; gap:20px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:6px 0 14px; }
+  .legend i { display:inline-block; vertical-align:-3px; margin-right:6px; }
+  .chartbox { background:var(--soft); border-radius:12px; padding:14px 18px 8px; margin-bottom:14px; }
+  .chartbox h3 { margin:0; font-size:16px; color:var(--navy); }
+  .chartbox .note { font-size:13px; color:var(--muted); }
+  svg text { font-family:inherit; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:960px) { .cols { grid-template-columns:1fr; } }
+  .colhead { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
+  .colhead b { font-size:18px; }
+  .tag { font-size:12px; padding:2px 9px; border-radius:20px; color:#fff; }
+  .tag.base { background:var(--muted); } .tag.prop { background:var(--teal); }
+  .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .thumb { position:relative; background:var(--soft); border-radius:8px; overflow:hidden; cursor:zoom-in; }
+  .thumb img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+  .thumb .rank { position:absolute; top:4px; left:4px; background:#000a; color:#fff; font-size:12px; border-radius:10px; padding:0 7px; }
+  .thumb .hard { position:absolute; top:4px; right:4px; background:var(--coral); color:#fff; font-size:11px; border-radius:10px; padding:0 7px; font-weight:700; }
+  .thumb .cap { font-size:11px; padding:3px 6px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pairs { display:flex; flex-direction:column; gap:8px; }
+  .pair { display:flex; align-items:center; gap:8px; background:var(--soft); border-radius:8px; padding:6px 10px; }
+  .pair img { width:80px; height:80px; object-fit:cover; border-radius:6px; cursor:zoom-in; }
+  .pair .t { flex:1; font-size:13px; }
+  .pair .res { font-size:12px; font-weight:700; padding:2px 9px; border-radius:20px; white-space:nowrap; }
+  .res.no { background:#d7f0e4; color:#17623f; } .res.yes { background:#fbd9cf; color:#9c2b10; }
+  .poolnote { background:#eaf6f7; border:1px solid var(--teal); color:#0b4b52; border-radius:12px; padding:12px 16px; margin-bottom:22px; }
+  .lead { background:var(--navy); color:#fff; border-radius:12px; padding:18px 22px; font-size:16px; }
+  details.how { background:var(--soft); border-radius:12px; padding:12px 18px; }
+  details.how summary { cursor:pointer; font-weight:700; color:var(--navy); }
+  details.how li { margin:5px 0; }
+  #lightbox { position:fixed; inset:0; background:#000c; display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
+  #lightbox img { max-width:92vw; max-height:92vh; border-radius:8px; }
+  footer { color:var(--muted); font-size:13px; padding:0 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Chọn mẫu đa dạng trong ngân sách gán nhãn</h1>
+    <p>Day 16 · Đề C · Nhóm 2A202604070 — so sánh <b>chọn ngẫu nhiên</b> và <b>chọn theo độ đa dạng (farthest-first)</b> trên tập valid của VR-TSD (biển báo giao thông Việt Nam), cùng K ảnh (mặc định 15).</p>
+    <div class="runbar">
+      <button class="run" id="runBtn">▶ Chạy demo</button>
+      <label for="pool" class="kLabel">Kho:
+        <select id="pool">
+          <option value="full">Toàn bộ valid (1259 ảnh)</option>
+          <option value="curated">Kho chọn lọc: chỉ ảnh có ảnh gần trùng</option>
+        </select>
+      </label>
+      <label for="kIn" class="kLabel">K (số ảnh chọn): <input id="kIn" type="number" min="5" max="200" value="15"></label>
+      <span id="status"></span>
+    </div>
+    <details class="log" id="logBox" hidden><summary>Nhật ký chạy</summary><pre id="log"></pre></details>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="empty" class="empty">Bấm <b>Chạy demo</b> để chọn ảnh và xem kết quả. Lần chạy đầu mất vài phút (tính embedding cho cả kho), các lần sau nhanh hơn.</div>
+  <div id="results" hidden>
+    <p class="sub" id="when"></p>
+    <div class="poolnote" id="poolNote"></div>
+
+    <section>
+      <h2>1. Kết quả chính (seed 16)</h2>
+      <p class="sub">Các chỉ số trên các ảnh đã chọn. Đối chứng là chọn ngẫu nhiên; đề xuất là farthest-first.</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section>
+      <h2>2. So với 200 lần chọn ngẫu nhiên</h2>
+      <p class="sub">Một lần chạy ngẫu nhiên có thể may hoặc rủi, nên ta chạy 200 seed. Thanh xám là khoảng từ nhỏ nhất đến lớn nhất, dải xanh nhạt là trung bình ± độ lệch chuẩn.</p>
+      <div class="legend">
+        <span><svg width="26" height="12"><rect x="0" y="3" width="26" height="6" fill="#cfd6e4"/><rect x="6" y="0" width="14" height="12" fill="#9fb0d6" opacity=".8"/></svg>Ngẫu nhiên: khoảng và ± độ lệch</span>
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#5f6980" stroke-width="2"/></svg>Đối chứng seed 16</span>
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#0e7c86"/></svg>Đề xuất</span>
+      </div>
+      <div id="charts"></div>
+      <div class="lead" id="verdict"></div>
+    </section>
+
+    <section>
+      <h2>3. Các ảnh được chọn của mỗi cách</h2>
+      <p class="sub" id="subGrid"></p>
+      <div class="cols">
+        <div><div class="colhead"><b>Đối chứng: ngẫu nhiên</b><span class="tag base">baseline</span></div><div class="grid" id="gridBase"></div></div>
+        <div><div class="colhead"><b>Đề xuất: farthest-first</b><span class="tag prop">proposed</span></div><div class="grid" id="gridProp"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 10 cặp ảnh đã kiểm gần trùng</h2>
+      <p class="sub" id="subPairs"></p>
+      <div class="cols">
+        <div><div class="colhead"><b>Đối chứng</b><span class="tag base">baseline</span></div><div class="pairs" id="pairsBase"></div></div>
+        <div><div class="colhead"><b>Đề xuất</b><span class="tag prop">proposed</span></div><div class="pairs" id="pairsProp"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <details class="how"><summary>Cách đọc các chỉ số</summary>
+        <ul>
+          <li><b>Nhóm cảnh</b>: số lớp biển báo chiếm nhiều nhất trong ảnh, đếm số lớp khác nhau trong K ảnh. Càng cao càng đa dạng.</li>
+          <li><b>Lớp biển phủ được</b>: số lớp biển khác nhau xuất hiện trong K ảnh, tính mọi biển chứ không chỉ lớp chính. Càng cao càng đa dạng.</li>
+          <li><b>Mẫu khó</b>: <i>x/K</i> là số ảnh có ít nhất một biển nhỏ hơn 32×32 pixel trên tổng số ảnh chọn. Cao hơn là giữ được nhiều ca khó hơn.</li>
+          <li><b>Cặp gần trùng</b>: <i>x/10</i> là số cặp gần trùng trên 10 cặp có pHash gần nhau nhất. Thấp hơn là tốt.</li>
+          <li>Các chỉ số đo bằng nhãn và pHash, độc lập với embedding dùng để chọn mẫu.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+</main>
+<footer class="wrap">Kết quả của demo ghi vào thư mục <code>demo_out</code>, không ghi đè các tệp nộp bài. Dữ liệu: VR-TSD v2 (Roboflow Universe), giấy phép CC BY 4.0.</footer>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let timer = null;
+
+function fmt(n) { return String(n).replace(".", ","); }
+function num(s) { return parseInt(String(s).split("/")[0], 10); }
+const pct = (x) => fmt(Math.round(x * 1000) / 10) + "%";
+async function api(path, opt) { const r = await fetch(path, opt); return r.json(); }
+
+function setStatus(st) {
+  const btn = $("runBtn"), s = $("status"), logBox = $("logBox");
+  if (st.status === "running") {
+    btn.disabled = true; $("kIn").disabled = true; $("pool").disabled = true;
+    if (st.pool) $("pool").value = st.pool;
+    s.innerHTML = '<span class="spin"></span>Đang chạy... ' + Math.round(Date.now() / 1000 - st.started) + ' giây';
+    logBox.hidden = false;
+  } else {
+    btn.disabled = false; $("kIn").disabled = false; $("pool").disabled = false;
+    if (st.status === "error") { s.textContent = "Lỗi khi chạy. Mở nhật ký để xem chi tiết."; logBox.hidden = false; logBox.open = true; }
+    else if (st.status === "done") s.textContent = "Xong sau " + Math.round(st.ended - st.started) + " giây.";
+    else s.textContent = "";
+  }
+  if (st.log && st.log.length) { const pre = $("log"); pre.textContent = st.log.join("\n"); pre.scrollTop = pre.scrollHeight; }
+}
+
+async function poll() {
+  const st = await api("/api/status");
+  setStatus(st);
+  if (st.status === "running") { timer = setTimeout(poll, 1000); return; }
+  timer = null;
+  if (st.status === "done") { if (st.pool) $("pool").value = st.pool; await load(false); }
+}
+
+async function load(previous) {
+  const r = await api("/api/results?pool=" + $("pool").value);
+  if (!r) { $("results").hidden = true; $("empty").hidden = false; return; }
+  render(r, previous);
+}
+
+$("runBtn").addEventListener("click", async () => {
+  $("runBtn").disabled = true; $("pool").disabled = true;
+  $("status").innerHTML = '<span class="spin"></span>Đang khởi động...';
+  const k = Math.max(5, Math.min(200, parseInt($("kIn").value, 10) || 15));
+  $("kIn").value = k;
+  await fetch("/api/run?k=" + k + "&pool=" + $("pool").value, { method: "POST" });
+  if (!timer) poll();
+});
+
+/* ---------- render ---------- */
+function valCard(title, hint, b, p) {
+  return '<div class="card"><h3>' + title + '</h3><div class="hint">' + hint + '</div><div class="duo">' +
+    '<div class="val base"><div class="who">Đối chứng (ngẫu nhiên)</div><div class="num">' + b + '</div></div>' +
+    '<div class="val prop"><div class="who">Đề xuất (farthest-first)</div><div class="num">' + p + '</div></div></div></div>';
+}
+
+function rangeChart(d, base16, maxV) {
+  const W = 700, H = 88, L = 14, R = 14, x = (v) => L + (v / maxV) * (W - L - R);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img">';
+  const step = maxV > 16 ? 2 : 1;
+  for (let v = 0; v <= maxV; v += step) {
+    s += '<line x1="' + x(v) + '" x2="' + x(v) + '" y1="40" y2="46" stroke="#9aa4b8"/>' +
+         '<text x="' + x(v) + '" y="62" font-size="12" fill="#5f6980" text-anchor="middle">' + v + '</text>';
+  }
+  s += '<line x1="' + x(0) + '" x2="' + x(maxV) + '" y1="43" y2="43" stroke="#d5dce8" stroke-width="2"/>';
+  s += '<rect x="' + x(d.baseline_min) + '" y="38" width="' + Math.max(2, x(d.baseline_max) - x(d.baseline_min)) + '" height="10" rx="3" fill="#cfd6e4"/>';
+  const lo = Math.max(0, d.baseline_mean - d.baseline_std), hi = Math.min(maxV, d.baseline_mean + d.baseline_std);
+  s += '<rect x="' + x(lo) + '" y="33" width="' + (x(hi) - x(lo)) + '" height="20" rx="4" fill="#9fb0d6" opacity=".75"/>';
+  s += '<line x1="' + x(d.baseline_mean) + '" x2="' + x(d.baseline_mean) + '" y1="30" y2="56" stroke="#1e2761" stroke-width="2.5"/>';
+  s += '<text x="' + x(d.baseline_mean) + '" y="82" font-size="12" fill="#1e2761" text-anchor="middle">TB ngẫu nhiên ' + fmt(d.baseline_mean) + '</text>';
+  s += '<circle cx="' + x(base16) + '" cy="43" r="7" fill="#fff" stroke="#5f6980" stroke-width="2.5"/>';
+  s += '<circle cx="' + x(d.proposed) + '" cy="43" r="8" fill="#0e7c86" stroke="#fff" stroke-width="2"/>';
+  s += '<text x="' + x(d.proposed) + '" y="14" font-size="13" font-weight="700" fill="#0e7c86" text-anchor="middle">Đề xuất ' + d.proposed + '</text>';
+  return s + '</svg>';
+}
+
+function chartBox(title, d, base16, note) {
+  const maxV = Math.max(d.baseline_max, d.proposed, base16) + 1;
+  return '<div class="chartbox"><h3>' + title + '</h3>' + rangeChart(d, base16, maxV) + '<div class="note">' + note + '</div></div>';
+}
+
+// "Rõ" chỉ khi không quá 5% lần chọn ngẫu nhiên đạt bằng hoặc tốt hơn (hoặc kém hơn) đề xuất.
+function judge(d, higher) {
+  const asGood = higher ? d.frac_baseline_ge_proposed : d.frac_baseline_le_proposed;
+  const asBad = higher ? d.frac_baseline_le_proposed : d.frac_baseline_ge_proposed;
+  if (asGood <= 0.05) return "tốt hơn rõ";
+  if (asBad <= 0.05) return "kém hơn rõ";
+  return "chưa khác biệt rõ";
+}
+const line = (name, d, higher) => name + ": đề xuất " + d.proposed + ", ngẫu nhiên " + fmt(d.baseline_mean) + " ± " + fmt(d.baseline_std) + " (" + judge(d, higher) + ")";
+
+function render(r, previous) {
+  $("empty").hidden = true; $("results").hidden = false;
+  $("when").textContent = (previous ? "Kết quả của lần chạy trước, lúc " : "Vừa chạy xong lúc ") + r.finished_at + ".";
+  const m = r.metrics, ms = r.multiseed;
+  const K = m.baseline.k;
+  $("kIn").value = K;
+  const reviewed = (r.selected[0].reference || "").startsWith("kiem bang mat");
+  const curated = m.pool === "curated";
+  $("poolNote").innerHTML = curated
+    ? "<b>Kho chọn lọc:</b> chỉ giữ " + ms.pool_size + " trong " + ms.pool_all + " ảnh của tập valid VR-TSD, là những ảnh có ít nhất một ảnh gần trùng (pHash ≤ 10) trong kho. Quy tắc này xác định và không dùng embedding nên không thiên vị phương pháp nào. Kho khớp với kịch bản của đề C (kho có nhiều ảnh giống nhau) nhưng <b>không đại diện cho toàn bộ tập valid</b>, và không phải số liệu bài nộp. Mẫu khó và cặp gần trùng do máy tính xác định, chưa kiểm bằng mắt."
+    : "<b>Dữ liệu:</b> tập valid của VR-TSD (biển báo giao thông Việt Nam, 58 lớp, CC BY 4.0), " + ms.pool_size +
+      " ảnh, trong đó khoảng 42% ảnh có ảnh gần trùng và khoảng 49% ảnh có biển nhỏ. Mẫu khó và cặp gần trùng " +
+      (reviewed ? "đã được xem lại bằng mắt." : "do máy tính xác định, chưa kiểm bằng mắt.");
+  $("poolNote").innerHTML += " Lần chạy này dùng K = " + K + (K !== 15 || curated ? " (chỉ để demo hoặc benchmark; bài nộp dùng toàn bộ valid với K = 15)." : ".");
+
+  $("cards").innerHTML =
+    valCard("Nhóm cảnh", "Số lớp biển chính khác nhau trong " + K + " ảnh. Cao hơn là đa dạng hơn.", m.baseline.scene_groups, m.proposed.scene_groups) +
+    valCard("Lớp biển phủ được", "Số lớp biển khác nhau (mọi biển) trong " + K + " ảnh. Cao hơn là đa dạng hơn.", m.baseline.classes_covered, m.proposed.classes_covered) +
+    valCard("Mẫu khó", "Ảnh có biển nhỏ hơn 32×32 pixel, trên " + K + " ảnh. Cao hơn là giữ được nhiều ca khó hơn.", m.baseline.hard_samples, m.proposed.hard_samples) +
+    valCard("Cặp gần trùng (pHash)", "Trên 10 cặp đã kiểm. Thấp hơn là tốt hơn.", m.baseline.near_dup_pairs, m.proposed.near_dup_pairs);
+
+  $("charts").innerHTML =
+    chartBox("Lớp biển phủ được (cao hơn là tốt)", ms.cls, m.baseline.classes_covered, pct(ms.cls.frac_baseline_ge_proposed) + " lần chọn ngẫu nhiên cũng đạt từ " + ms.cls.proposed + " lớp trở lên.") +
+    chartBox("Nhóm cảnh (cao hơn là tốt)", ms.scene, m.baseline.scene_groups, pct(ms.scene.frac_baseline_ge_proposed) + " lần chọn ngẫu nhiên cũng đạt từ " + ms.scene.proposed + " nhóm trở lên.") +
+    chartBox("Mẫu khó (cao hơn là tốt)", ms.hard, num(m.baseline.hard_samples), pct(ms.hard.frac_baseline_ge_proposed) + " lần chọn ngẫu nhiên có từ " + ms.hard.proposed + " mẫu khó trở lên.") +
+    chartBox("Cặp gần trùng, pHash (thấp hơn là tốt)", ms.dup, num(m.baseline.near_dup_pairs), pct(ms.dup.frac_baseline_le_proposed) + " lần chọn ngẫu nhiên đạt không quá " + ms.dup.proposed + " cặp. Với K = " + K + " trên " + ms.pool_size + " ảnh, ngẫu nhiên trúng trung bình " + fmt(ms.dup.baseline_mean) + " cặp gần trùng (tối đa đếm 10 cặp).");
+
+  $("verdict").innerHTML = '<b>Kết luận trên VR-TSD valid:</b> ' + [line("lớp biển phủ được", ms.cls, true), line("nhóm cảnh", ms.scene, true), line("mẫu khó", ms.hard, true), line("cặp gần trùng pHash (thấp hơn là tốt)", ms.dup, false)].join("; ") +
+    '. "Rõ" nghĩa là không quá 5% trong ' + ms.n_seeds + ' lần chọn ngẫu nhiên đạt bằng hoặc tốt hơn đề xuất.';
+
+  $("subGrid").innerHTML = "Nhãn dưới ảnh là nhóm cảnh (lớp biển chiếm nhiều nhất). Huy hiệu đỏ <b>mẫu khó</b> là ảnh có biển nhỏ hơn 32×32 pixel" +
+    (reviewed ? ", đã kiểm bằng mắt" : ", do máy tính xác định") + ". Bấm vào ảnh để phóng to.";
+  $("subPairs").textContent = "Mỗi cách lấy 10 cặp có pHash gần nhau nhất trong " + K + " ảnh; gần trùng khi khoảng cách pHash ≤ 10" +
+    (reviewed ? " và đã xem lại bằng mắt." : ". Kết quả do máy tính xác định, chưa kiểm bằng mắt.");
+
+  const grid = (method, el) => {
+    const rows = r.selected.filter((x) => x.method === method).sort((a, b) => a.rank - b.rank);
+    $(el).innerHTML = rows.map((x) => {
+      const f = r.files[x.sample_id];
+      return '<div class="thumb" data-src="/img/' + f + '"><img loading="lazy" src="/img/' + f + '" alt="' + x.sample_id + '">' +
+        '<span class="rank">' + x.rank + '</span>' + (x.verified === "true" ? '<span class="hard">mẫu khó</span>' : '') +
+        '<div class="cap">' + x.scene_id + '</div></div>';
+    }).join("");
+  };
+  grid("baseline", "gridBase"); grid("proposed", "gridProp");
+
+  const pairs = (method, el) => {
+    $(el).innerHTML = r.pairs.filter((x) => x.method === method).map((x) => {
+      const a = r.files[x.left_id], b = r.files[x.right_id], dup = x.near_duplicate === "true";
+      return '<div class="pair"><img src="/img/' + a + '" data-src="/img/' + a + '" alt="' + x.left_id + '"><img src="/img/' + b + '" data-src="/img/' + b + '" alt="' + x.right_id + '">' +
+        '<div class="t">' + x.left_id + ' ↔ ' + x.right_id + '</div><span class="res ' + (dup ? 'yes' : 'no') + '">' + (dup ? 'gần trùng' : 'không gần trùng') + '</span></div>';
+    }).join("");
+  };
+  pairs("baseline", "pairsBase"); pairs("proposed", "pairsProp");
+}
+
+/* lightbox */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-src]");
+  const lb = $("lightbox");
+  if (t && t.dataset.src) { lb.querySelector("img").src = t.dataset.src; lb.style.display = "flex"; }
+  else if (e.target.closest("#lightbox")) lb.style.display = "none";
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("lightbox").style.display = "none"; });
+
+$("pool").addEventListener("change", () => {
+  // gợi ý: kho chọn lọc dùng K = 25 để thấy rõ cặp gần trùng của chọn ngẫu nhiên
+  if ($("pool").value === "curated" && $("kIn").value === "15") $("kIn").value = 25;
+  if ($("pool").value === "full" && $("kIn").value === "25") $("kIn").value = 15;
+  load(true);
+});
+
+/* khởi động: lấy trạng thái và kết quả lần trước nếu có */
+(async () => {
+  const st = await api("/api/status");
+  setStatus(st);
+  if (st.status === "running") poll(); else await load(true);
+})();
+</script>
+</body>
+</html>

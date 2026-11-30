@@ -1,23 +1,23 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "2A202604070",
   "track": "C",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
-    "pool": "",
+    "pool": "VR-TSD v2 (Roboflow Universe), tap valid, 1259 anh bien bao giao thong Viet Nam",
     "evaluation_unit": "image",
     "baseline": {
-      "name": "",
-      "seed": null
+      "name": "Chon ngau nhien K anh tu cung kho",
+      "seed": 16
     },
     "proposed": {
-      "name": "",
+      "name": "Farthest-first (k-center tham lam) tren embedding ResNet18 da chuan hoa L2, d = 1 - cosine",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
+    "split_rule": "Ca hai cach chon tu cung kho (tap valid VR-TSD, role=pool); khong huan luyen nen khong co tap train/test; nhan chi dung de do, khong dung de chon mau.",
+    "verification_rule": "Nhom canh = lop bien chiem uu the trong nhan (doc lap voi embedding); lop bien phu duoc = so lop khac nhau trong K anh. Da xem 30 anh va 20 cap bang anh ghep co khung bbox (2026-11-30), khong nhan nao can doi.",
     "k": 15,
-    "pair_review_rule": "",
-    "hard_sample_rule": ""
+    "pair_review_rule": "Moi cach lay 10 cap co khoang cach pHash nho nhat trong K anh da chon; gan trung neu pHash <= 10; cap duoc chon bang pHash de doc lap voi embedding; da xem lai bang mat.",
+    "hard_sample_rule": "Anh co it nhat mot bien bao co bbox nho hon 32x32 pixel (anh 640x640)."
   }
 }

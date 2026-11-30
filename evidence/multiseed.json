@@ -1,0 +1,46 @@
+{
+  "n_seeds": 200,
+  "pool_size": 1259,
+  "proposed": {
+    "scene": 14,
+    "hard": 6,
+    "dup": 0,
+    "cls": 17
+  },
+  "scene": {
+    "baseline_mean": 10.9,
+    "baseline_std": 1.58,
+    "baseline_min": 7,
+    "baseline_max": 15,
+    "proposed": 14,
+    "frac_baseline_ge_proposed": 0.04,
+    "frac_baseline_le_proposed": 0.985
+  },
+  "hard": {
+    "baseline_mean": 7.82,
+    "baseline_std": 1.9,
+    "baseline_min": 4,
+    "baseline_max": 12,
+    "proposed": 6,
+    "frac_baseline_ge_proposed": 0.865,
+    "frac_baseline_le_proposed": 0.26
+  },
+  "dup": {
+    "baseline_mean": 0.17,
+    "baseline_std": 0.37,
+    "baseline_min": 0,
+    "baseline_max": 1,
+    "proposed": 0,
+    "frac_baseline_ge_proposed": 1.0,
+    "frac_baseline_le_proposed": 0.835
+  },
+  "cls": {
+    "baseline_mean": 14.34,
+    "baseline_std": 2.4,
+    "baseline_min": 8,
+    "baseline_max": 21,
+    "proposed": 17,
+    "frac_baseline_ge_proposed": 0.17,
+    "frac_baseline_le_proposed": 0.91
+  }
+}

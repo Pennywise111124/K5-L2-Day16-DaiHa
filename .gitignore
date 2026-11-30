@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+# Anh trong bo du lieu: khong dua len repo; chi chia se khi giay phep cho phep
+evidence/_thumbs/
+evidence/review_sheet.html
+evidence/_feats.npz
+demo_out*/
+.claude/
+.cache/
