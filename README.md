@@ -26,7 +26,7 @@ So sánh hai cách chọn cùng số ảnh. Đo mức đa dạng và xem mỗi c
 
 **Benchmark thêm (chỉ để demo, không phải số liệu bài nộp):** `python run_c.py --pool curated --k 25 --out demo_out_curated`. Kho chọn lọc chỉ giữ các ảnh có ít nhất một ảnh gần trùng (pHash ≤ 10) trong kho (528 trong 1259 ảnh), theo quy tắc xác định không dùng embedding. Kho này khớp kịch bản của đề C (kho có nhiều ảnh giống nhau) nhưng không đại diện cho toàn bộ tập valid. Ở K = 25, chọn ngẫu nhiên trúng trung bình 2,71 cặp gần trùng (94,5% số seed trúng ít nhất một cặp), farthest-first luôn 0, nhưng farthest-first lấy ít mẫu khó hơn rõ (9 so với 15,4).
 
-**Dữ liệu:** VR-TSD v2, Roboflow Universe ([vietnam-traffic-sign-recognition-benchmark/vr-tsd](https://universe.roboflow.com/vietnam-traffic-sign-recognition-benchmark/vr-tsd/dataset/2)), giấy phép CC BY 4.0. Bộ dữ liệu gồm hơn 8000 ảnh nên không đưa vào repo; tải từ nguồn trên.
+**Dữ liệu:** VR-TSD v2, Roboflow Universe ([vietnam-traffic-sign-recognition-benchmark/vr-tsd](https://universe.roboflow.com/vietnam-traffic-sign-recognition-benchmark/vr-tsd/dataset/2)), giấy phép CC BY 4.0. Bộ dữ liệu gồm hơn 8000 ảnh nên không đưa vào repo; đã tải từ nguồn trên.
 
 
 ## Nộp bài theo 4 bước
